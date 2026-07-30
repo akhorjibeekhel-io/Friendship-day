@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will you be my friend? 🤍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-day: #FFEDE2;
+    --bg-day-2: #FFD9C7;
+    --cream: #FFF8F0;
+    --ink: #1F3B35;
+    --ink-soft: #3F5951;
+    --mustard: #F3B23E;
+    --mustard-dark: #D9962A;
+    --coral: #FF6F56;
+    --coral-dark: #E85539;
+    --teal-night: #163330;
+    --teal-night-2: #0D211F;
+    --candle: #FFE9BE;
+  }
+
+  *{ box-sizing: border-box; }
+  html, body{ height: 100%; }
+  body{
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+  :focus-visible{
+    outline: 3px solid var(--coral-dark);
+    outline-offset: 3px;
+  }
+
+  .page{
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 24px;
+  }
+
+  /* ---------------- PAGE 1 : THE ASK ---------------- */
+  #page1{
+    background: radial-gradient(circle at 20% 20%, var(--bg-day-2), var(--bg-day) 60%);
+    transition: opacity 0.45s ease;
+  }
+
+  .doodle{
+    position: absolute;
+    font-size: 28px;
+    opacity: 0.35;
+    user-select: none;
+    pointer-events: none;
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%, 100%{ transform: translateY(0) rotate(0deg); }
+    50%{ transform: translateY(-14px) rotate(8deg); }
+  }
+
+  .card{
+    background: var(--cream);
+    border-radius: 28px;
+    padding: 56px 44px;
+    max-width: 560px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 24px 60px -20px rgba(31,59,53,0.25);
+    position: relative;
+    border: 2px solid rgba(31,59,53,0.06);
+  }
+
+  .eyebrow{
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--coral-dark);
+    background: rgba(255,111,86,0.12);
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 22px;
+  }
+
+  h1.question{
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: clamp(48px, 9vw, 76px);
+    line-height: 1.05;
+    margin: 0 0 36px 0;
+    color: var(--ink);
+  }
+
+  .answers{
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    position: relative;
+    min-height: 76px;
+  }
+
+  .btn{
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 19px;
+    padding: 16px 40px;
+    border-radius: 16px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 8px 0 0 rgba(0,0,0,0.12);
+  }
+  .btn:active{
+    transform: translateY(4px);
+    box-shadow: 0 4px 0 0 rgba(0,0,0,0.12);
+  }
+
+  #yesBtn{
+    background: var(--mustard);
+    color: var(--ink);
+    box-shadow: 0 8px 0 0 var(--mustard-dark);
+  }
+  #yesBtn:hover{ transform: translateY(-2px); }
+  #yesBtn:active{ transform: translateY(4px); box-shadow: 0 3px 0 0 var(--mustard-dark); }
+
+  #noBtn{
+    background: var(--coral);
+    color: white;
+    box-shadow: 0 8px 0 0 var(--coral-dark);
+    z-index: 40;
+  }
+  #noBtn.roaming{
+    position: fixed;
+    transition: top 0.28s cubic-bezier(.2,1.4,.5,1), left 0.28s cubic-bezier(.2,1.4,.5,1);
+  }
+
+  .hint{
+    margin-top: 26px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    opacity: 0.75;
+  }
+
+  /* confetti */
+  .confetto{
+    position: fixed;
+    top: -20px;
+    width: 10px;
+    height: 14px;
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 999;
+    animation: fall linear forwards;
+  }
+  @keyframes fall{
+    to{ transform: translateY(110vh) rotate(540deg); opacity: 0.9; }
+  }
+
+  /* ---------------- PAGE 2 : THE REVEAL ---------------- */
+  #page2{
+    background: radial-gradient(circle at 30% 15%, var(--teal-night), var(--teal-night-2) 70%);
+    display: none;
+  }
+  #page2.show{ display: flex; }
+
+  .card--night{
+    background: var(--candle);
+    color: var(--ink);
+    max-width: 600px;
+    padding: 52px 44px;
+    border-radius: 24px;
+    text-align: left;
+    box-shadow: 0 0 0 8px rgba(255,233,190,0.06), 0 30px 80px -20px rgba(0,0,0,0.6);
+  }
+
+  .badge{
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--coral);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+
+  .message{
+    font-family: 'Caveat', cursive;
+    font-size: clamp(26px, 4vw, 32px);
+    line-height: 1.5;
+    font-weight: 600;
+    margin: 0 0 30px 0;
+  }
+
+  .treat-row{
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .treat-btn{
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 22px;
+    border-radius: 12px;
+    border: 2px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  }
+  .treat-btn:hover{
+    background: var(--ink);
+    color: var(--candle);
+    transform: translateY(-2px);
+  }
+
+  .replay{
+    display: inline-block;
+    margin-top: 34px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-decoration: underline;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: 'Poppins', sans-serif;
+    padding: 0;
+  }
+
+  .toast{
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--candle);
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 999;
+  }
+  .toast.visible{
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .doodle{ animation: none; }
+    #noBtn.roaming{ transition: none; }
+  }
+
+  @media (max-width: 480px){
+    .card, .card--night{ padding: 40px 24px; }
+    .answers{ gap: 16px; }
+    .btn{ padding: 14px 30px; font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<section class="page" id="page1">
+  <span class="doodle" style="top:10%; left:12%;">🤍</span>
+  <span class="doodle" style="top:20%; right:10%; animation-delay:1.2s;">✨</span>
+  <span class="doodle" style="bottom:14%; left:8%; animation-delay:2.4s;">🎈</span>
+  <span class="doodle" style="bottom:18%; right:12%; animation-delay:3s;">💌</span>
+
+  <div class="card">
+    <span class="eyebrow">Friendship Day</span>
+    <h1 class="question">Will you be my friend?</h1>
+    <div class="answers">
+      <button class="btn" id="yesBtn">YES</button>
+      <button class="btn" id="noBtn">NO</button>
+    </div>
+    <p class="hint">(the no button gets a little shy, by the way)</p>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+  <div class="card--night">
+    <span class="badge">You said yes 🎉</span>
+    <p class="message">
+      I knew you were my real friend — the one who actually said yes.
+      Others don't even see me in the dark 😔
+      <br><br>
+      BTW, happy Friendship Day! So why not give your friend a little treat...
+      or maybe a jersey? 😉
+    </p>
+    <div class="treat-row">
+      <button class="treat-btn" id="treatBtn">Send a treat 🍫</button>
+      <button class="treat-btn" id="jerseyBtn">Send a jersey 👕</button>
+    </div>
+    <br>
+    <button class="replay" id="replayBtn">↺ start over</button>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const page1 = document.getElementById('page1');
+  const page2 = document.getElementById('page2');
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+  const replayBtn = document.getElementById('replayBtn');
+  const toast = document.getElementById('toast');
+
+  // ---- confetti burst ----
+  const confettiColors = ['#F3B23E', '#FF6F56', '#163330', '#FFF8F0'];
+  function burstConfetti(){
+    for(let i = 0; i < 40; i++){
+      const piece = document.createElement('div');
+      piece.className = 'confetto';
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+      piece.style.animationDuration = (1.6 + Math.random() * 1.2) + 's';
+      piece.style.opacity = 0.7 + Math.random() * 0.3;
+      document.body.appendChild(piece);
+      setTimeout(() => piece.remove(), 3000);
+    }
+  }
+
+  // ---- YES: confetti, then swap pages ----
+  yesBtn.addEventListener('click', () => {
+    burstConfetti();
+    yesBtn.disabled = true;
+    setTimeout(() => {
+      page1.style.opacity = '0';
+      setTimeout(() => {
+        page1.style.display = 'none';
+        page1.style.opacity = '1';
+        page2.classList.add('show');
+        yesBtn.disabled = false;
+      }, 400);
+    }, 450);
+  });
+
+  // ---- NO: jump to a random spot on the page ----
+  function moveNoButton(){
+    noBtn.classList.add('roaming');
+    const btnW = noBtn.offsetWidth;
+    const btnH = noBtn.offsetHeight;
+    const margin = 20;
+    const maxLeft = window.innerWidth - btnW - margin;
+    const maxTop = window.innerHeight - btnH - margin;
+    const newLeft = margin + Math.random() * Math.max(0, maxLeft - margin);
+    const newTop = margin + Math.random() * Math.max(0, maxTop - margin);
+    noBtn.style.left = newLeft + 'px';
+    noBtn.style.top = newTop + 'px';
+  }
+  noBtn.addEventListener('click', moveNoButton);
+
+  // ---- replay: reset everything ----
+  replayBtn.addEventListener('click', () => {
+    page2.classList.remove('show');
+    page1.style.display = 'flex';
+    noBtn.classList.remove('roaming');
+    noBtn.style.left = '';
+    noBtn.style.top = '';
+  });
+
+  // ---- treat / jersey playful toasts ----
+  function showToast(text){
+    toast.textContent = text;
+    toast.classList.add('visible');
+    setTimeout(() => toast.classList.remove('visible'), 2200);
+  }
+  document.getElementById('treatBtn').addEventListener('click', () => showToast('Treat noted 🍫 — go make it happen!'));
+  document.getElementById('jerseyBtn').addEventListener('click', () => showToast('Jersey noted 👕 — your friend will love it!'));
+</script>
+
+</body>
+</html>
